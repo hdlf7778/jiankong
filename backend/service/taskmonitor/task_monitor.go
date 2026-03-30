@@ -17,43 +17,45 @@ import (
 type TaskMonitorService struct{}
 
 // List 获取任务列表
-func (s *TaskMonitorService) List(req request.ListRequest) (list []taskmonitor.TaskMonitor, total int64, err error) {
+func (s *TaskMonitorService) List(req request.ListRequest) (list []response.ListItem, total int64, err error) {
 	req.SetDefaults()
-	list = make([]taskmonitor.TaskMonitor, 0)
-	db := global.GVA_DB.Model(&taskmonitor.TaskMonitor{})
+	list = make([]response.ListItem, 0)
+	db := global.GVA_DB.Table("task_monitor").
+		Select("task_monitor.*, IFNULL(type_job.name, '') as exam_type_name").
+		Joins("LEFT JOIN type_job ON task_monitor.exam_type = type_job.id")
 
 	if req.ArticleId > 0 {
-		db = db.Where("article_id = ?", req.ArticleId)
+		db = db.Where("task_monitor.article_id = ?", req.ArticleId)
 	}
 	if req.ArticleTitle != "" {
-		db = db.Where("article_title LIKE ?", "%"+req.ArticleTitle+"%")
+		db = db.Where("task_monitor.article_title LIKE ?", "%"+req.ArticleTitle+"%")
 	}
-	if req.EntryStatus >= 0 {
-		db = db.Where("entry_status = ?", req.EntryStatus)
+	if req.EntryStatus != nil {
+		db = db.Where("task_monitor.entry_status = ?", *req.EntryStatus)
 	}
-	if req.AnnouncementParseStatus >= 0 {
-		db = db.Where("announcement_parse_status = ?", req.AnnouncementParseStatus)
+	if req.AnnouncementParseStatus != nil {
+		db = db.Where("task_monitor.announcement_parse_status = ?", *req.AnnouncementParseStatus)
 	}
-	if req.PositionParseStatus >= 0 {
-		db = db.Where("position_parse_status = ?", req.PositionParseStatus)
+	if req.PositionParseStatus != nil {
+		db = db.Where("task_monitor.position_parse_status = ?", *req.PositionParseStatus)
 	}
 	if req.Operator != "" {
-		db = db.Where("operator LIKE ?", "%"+req.Operator+"%")
+		db = db.Where("task_monitor.operator LIKE ?", "%"+req.Operator+"%")
 	}
 	if req.ExamType > 0 {
-		db = db.Where("exam_type = ?", req.ExamType)
+		db = db.Where("task_monitor.exam_type = ?", req.ExamType)
 	}
 	if req.PublishStartTime > 0 {
-		db = db.Where("publish_time >= ?", req.PublishStartTime)
+		db = db.Where("task_monitor.publish_time >= ?", req.PublishStartTime)
 	}
 	if req.PublishEndTime > 0 {
-		db = db.Where("publish_time <= ?", req.PublishEndTime)
+		db = db.Where("task_monitor.publish_time <= ?", req.PublishEndTime)
 	}
 	if req.CreateStartTime > 0 {
-		db = db.Where("created_at >= ?", req.CreateStartTime)
+		db = db.Where("task_monitor.created_at >= ?", req.CreateStartTime)
 	}
 	if req.CreateEndTime > 0 {
-		db = db.Where("created_at <= ?", req.CreateEndTime)
+		db = db.Where("task_monitor.created_at <= ?", req.CreateEndTime)
 	}
 
 	err = db.Count(&total).Error
@@ -62,7 +64,7 @@ func (s *TaskMonitorService) List(req request.ListRequest) (list []taskmonitor.T
 	}
 
 	offset := (req.Page - 1) * req.PageSize
-	err = db.Order("created_at DESC").Offset(offset).Limit(req.PageSize).Find(&list).Error
+	err = db.Order("task_monitor.created_at DESC").Offset(offset).Limit(req.PageSize).Find(&list).Error
 	return
 }
 

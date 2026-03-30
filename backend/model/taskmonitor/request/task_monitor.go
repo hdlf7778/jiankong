@@ -1,14 +1,15 @@
 package request
 
 // ListRequest 任务列表请求
+// 状态字段使用 *int8 指针，nil 表示不筛选，避免零值 0 与"待处理"状态冲突
 type ListRequest struct {
 	Page                    int    `json:"page"`
 	PageSize                int    `json:"page_size"`
 	ArticleId               int    `json:"article_id"`
 	ArticleTitle            string `json:"article_title"`
-	EntryStatus             int8   `json:"entry_status" gorm:"-"`
-	AnnouncementParseStatus int8   `json:"announcement_parse_status" gorm:"-"`
-	PositionParseStatus     int8   `json:"position_parse_status" gorm:"-"`
+	EntryStatus             *int8  `json:"entry_status"`
+	AnnouncementParseStatus *int8  `json:"announcement_parse_status"`
+	PositionParseStatus     *int8  `json:"position_parse_status"`
 	Operator                string `json:"operator"`
 	ExamType                int    `json:"exam_type"`
 	PublishStartTime        int64  `json:"publish_start_time"`
@@ -17,7 +18,7 @@ type ListRequest struct {
 	CreateEndTime           int64  `json:"create_end_time"`
 }
 
-// SetDefaults 设置默认值，状态字段默认-1表示不筛选
+// SetDefaults 设置默认值
 func (r *ListRequest) SetDefaults() {
 	if r.Page <= 0 {
 		r.Page = 1

@@ -11,6 +11,12 @@ type StatsResponse struct {
 	ParseFailCount    int64 `json:"parse_fail_count"`
 }
 
+// ListItem 列表项（含考试类型名称）
+type ListItem struct {
+	taskmonitor.TaskMonitor
+	ExamTypeName string `json:"exam_type_name" gorm:"column:exam_type_name"`
+}
+
 // DetailResponse 任务详情响应
 type DetailResponse struct {
 	taskmonitor.TaskMonitor

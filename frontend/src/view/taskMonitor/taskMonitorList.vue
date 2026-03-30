@@ -602,14 +602,25 @@ const errorDialogContent = ref('')
 
 // Get list
 const getList = async () => {
-  const params = {
+  const raw = {
     page: page.value,
     page_size: pageSize.value,
-    ...searchInfo
+    article_id: searchInfo.articleId ? Number(searchInfo.articleId) : undefined,
+    article_title: searchInfo.articleTitle || undefined,
+    entry_status: searchInfo.entryStatus,
+    announcement_parse_status: searchInfo.announcementParseStatus,
+    position_parse_status: searchInfo.positionParseStatus,
+    operator: searchInfo.operator || undefined,
+    exam_type: searchInfo.examType || undefined,
+    publish_start_time: searchInfo.publishStartTime ? Number(searchInfo.publishStartTime) : undefined,
+    publish_end_time: searchInfo.publishEndTime ? Number(searchInfo.publishEndTime) : undefined,
+    create_start_time: searchInfo.createStartTime ? Number(searchInfo.createStartTime) : undefined,
+    create_end_time: searchInfo.createEndTime ? Number(searchInfo.createEndTime) : undefined,
   }
-  Object.keys(params).forEach(key => {
-    if (params[key] === '' || params[key] === undefined || params[key] === null) {
-      delete params[key]
+  const params = {}
+  Object.keys(raw).forEach(key => {
+    if (raw[key] !== undefined && raw[key] !== null && raw[key] !== '') {
+      params[key] = raw[key]
     }
   })
   const res = await getTaskMonitorList(params)

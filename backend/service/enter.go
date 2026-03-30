@@ -7,6 +7,7 @@ import (
 	"www.offcn.com/caiji/service/example"
 	"www.offcn.com/caiji/service/prompt"
 	"www.offcn.com/caiji/service/system"
+	"www.offcn.com/caiji/service/taskmonitor"
 )
 
 type ServiceGroup struct {
@@ -16,6 +17,7 @@ type ServiceGroup struct {
 	AttachmentServiceGroup  attachment.ServiceGroup
 	PromptServiceGroup      prompt.ServiceGroup
 	AnnouncementDetailGroup announcement_detail.ServiceGroup
+	TaskMonitorGroup        taskmonitor.ServiceGroup
 }
 
 var ServiceGroupApp = new(ServiceGroup)

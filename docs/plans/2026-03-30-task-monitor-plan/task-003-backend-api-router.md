@@ -29,6 +29,7 @@ Scenario: 单个重新解析接口
   Given 用户已登录且任务录入状态为成功
   When POST /taskMonitor/reparse 传入 taskId、type、可选 promptContent
   Then 返回 code=0，任务状态更新为处理中
+  And Service 层直接调用 ERP 解析接口
 
 Scenario: 批量重新解析接口
   Given 用户已登录

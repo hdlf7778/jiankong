@@ -20,7 +20,9 @@
 - 前端：Vue 3 + Element Plus + Pinia，Composition API + `<script setup>`
 - 菜单为后端动态加载，需在 `sys_base_menu` 中注册
 - 文章表按年月分表（`coll_news_YYYY_MM`），任务监控表为独立表
-- 提示词重解需与现有 prompt 模块交互（ERP 转发）
+- 重新解析直接调用 ERP 解析接口（参考 ForwardERPRequest 模式），不走 prompt 模块
+- 考试类型存 int (typeid)，关联 `type_job` 表，前端动态加载
+- PRD 补充：公告解析提示词内容也需存储（PRD 原文仅提及职位解析提示词内容）
 - 所有时间精确到秒，格式 `YYYY-MM-DD HH:mm:ss`
 
 ### 当前状态 vs 目标状态

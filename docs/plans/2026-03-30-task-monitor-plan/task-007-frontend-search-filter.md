@@ -64,7 +64,7 @@ Scenario: 控件规格
 录入状态: 全部/成功/失败/处理中/待处理
 公告解析: 全部/成功/失败/处理中/待解析
 职位解析: 全部/成功/失败/处理中/待解析
-考试类型: 31 项（国家公务员、地方公务员、...、建设工程）
+考试类型: **从 `type_job` 表动态加载**（复用现有接口，如 `/prompt/getExamTypeList` 或系统中已有的考试类型接口），不硬编码。页面 onMounted 时调用接口获取列表，绑定 id 为 value、name 为 label
 
 **按钮**: 搜索(Primary) + 重置(Default, marginLeft=auto)
 
@@ -74,4 +74,4 @@ Scenario: 控件规格
 - 搜索按钮触发查询，多条件取交集
 - 重置按钮清空所有条件
 - 时间选择器支持秒级选择（type="datetime", format="YYYY-MM-DD HH:mm:ss"）
-- 考试类型下拉包含 31 项
+- 考试类型下拉从接口动态加载，选中值为 int 型 typeid

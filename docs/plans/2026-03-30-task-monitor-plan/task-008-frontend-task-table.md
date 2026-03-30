@@ -77,7 +77,7 @@ Scenario: 职位表文件标签
 | 任务ID | taskId | 130 | 等宽字体 11sp #9898AC |
 | 文章ID | articleId | 80 | 可点击跳转，蓝色 |
 | 文章标题 | articleTitle | 240 min | max 2行 ellipsis，可点击开详情 |
-| 考试类型 | examType | 100 | - |
+| 考试类型 | examTypeName | 100 | 显示 type_job.name（后端 JOIN 返回） |
 | 发布时间 | publishTime | 100 | 折行：日期+时间，Unix 转换 |
 | 职位表 | positionFiles | 180 | 竖排文件标签组件 |
 | 录入状态 | entryStatus | 100 | StatusChip 组件 |

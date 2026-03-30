@@ -21,6 +21,7 @@ func Routers() *gin.Engine {
 	attachmentRouter := router.RouterGroupApp.Attachment
 	promptRouter := router.RouterGroupApp.Prompt
 	announcementDetailRouter := router.RouterGroupApp.AnnouncementDetail
+	taskMonitorRouter := router.RouterGroupApp.TaskMonitor
 	// 如果想要不使用nginx代理前端网页，可以修改 web/.env.production 下的
 	// VUE_APP_BASE_API = /
 	// VUE_APP_BASE_PATH = http://localhost
@@ -80,6 +81,7 @@ func Routers() *gin.Engine {
 		attachmentRouter.InitAttachmentRouter(PrivateGroup)
 		promptRouter.InitPromptRouter(PrivateGroup)
 		announcementDetailRouter.InitAnnouncementDetailRouter(PrivateGroup)
+		taskMonitorRouter.InitTaskMonitorRouter(PrivateGroup)
 	}
 
 	global.GVA_LOG.Info("router register success")

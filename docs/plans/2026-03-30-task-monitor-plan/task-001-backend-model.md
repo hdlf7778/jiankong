@@ -31,7 +31,7 @@ Scenario: 任务监控数据模型定义
 - `ArticleId` (int, 文章ID)
 - `ArticleTable` (string, 文章所在分表名, 如 coll_news_2026_03)
 - `ArticleTitle` (string, 文章标题)
-- `ExamType` (string, 考试类型)
+- `ExamType` (int, 考试类型ID, 关联 `type_job.id`)
 - `PublishTime` (int64, 发布时间 Unix 时间戳)
 - `PositionFiles` (string, 职位表文件 JSON 数组, 存 `[{name, ossPath}]`)
 - `EntryStatus` (int8, 录入状态: 0=待处理 1=处理中 2=成功 3=失败)
@@ -44,6 +44,7 @@ Scenario: 任务监控数据模型定义
 - `ParsePositionCount` (int, 解析职位数)
 - `Operator` (string, 操作人, 格式 "姓名(mis号)")
 - `AnnouncementPromptExecId` (string, 公告解析提示词执行ID)
+- `AnnouncementPromptContent` (string, 公告解析提示词内容, type:text)
 - `PositionPromptExecId` (string, 职位解析提示词执行ID)
 - `PositionPromptContent` (string, 职位解析提示词内容, type:text)
 - `CreatedAt` (int64, 任务创建时间 Unix)
@@ -61,7 +62,7 @@ Scenario: 任务监控数据模型定义
 ### 2. `backend/model/taskmonitor/request/task_monitor.go`
 
 请求结构体：
-- `ListRequest` - page, pageSize, articleId, articleTitle, entryStatus, announcementParseStatus, positionParseStatus, operator, examType, publishStartTime, publishEndTime, createStartTime, createEndTime
+- `ListRequest` - page, pageSize, articleId, articleTitle, entryStatus, announcementParseStatus, positionParseStatus, operator, examType(int, 关联 type_job.id), publishStartTime, publishEndTime, createStartTime, createEndTime
 - `DetailRequest` - taskId
 - `StatsRequest` - (空, 自动取当日)
 - `ReparseRequest` - taskId, type(announcement/position), promptContent(可选)

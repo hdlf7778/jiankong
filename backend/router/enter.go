@@ -13,6 +13,7 @@ import (
 	"www.offcn.com/caiji/router/example"
 	"www.offcn.com/caiji/router/prompt"
 	"www.offcn.com/caiji/router/system"
+	"www.offcn.com/caiji/router/taskmonitor"
 )
 
 type RouterGroup struct {
@@ -22,6 +23,7 @@ type RouterGroup struct {
 	Attachment         attachment.RouterGroup
 	Prompt             prompt.PromptRouter
 	AnnouncementDetail announcement_detail.RouterGroup
+	TaskMonitor        taskmonitor.RouterGroup
 }
 
 var RouterGroupApp = new(RouterGroup)

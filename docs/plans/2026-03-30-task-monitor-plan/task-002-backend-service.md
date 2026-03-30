@@ -35,7 +35,8 @@ Scenario: 单个重新解析
   Then 对应环节状态更新为"处理中"
   And 记录状态变更日志
   And 更新操作人为当前用户
-  And 异步调用 ERP 解析接口
+  And 直接调用 ERP 解析接口（参考现有 router/enter.go 中 ForwardERPRequest 模式）
+  And 若提供了自定义 promptContent 则使用自定义内容，否则使用上次提示词
 
 Scenario: 批量重新解析
   Given 传入多个 taskId，部分录入状态为成功
@@ -43,7 +44,7 @@ Scenario: 批量重新解析
   Then 过滤出录入成功的任务
   And 逐个更新状态为"处理中"
   And 逐个记录状态变更日志
-  And 批量触发异步解析
+  And 逐个直接调用 ERP 解析接口（每个任务使用各自上次的提示词）
 
 Scenario: 任务ID生成
   Given 当日已有 N 条任务
@@ -67,8 +68,9 @@ type ServiceGroup struct {
 - `List(req request.ListRequest) (list []taskmonitor.TaskMonitor, total int64, err error)` - 带条件分页查询
 - `GetDetail(taskId string) (task taskmonitor.TaskMonitor, logs []taskmonitor.TaskStatusLog, err error)` - 任务详情 + 状态日志
 - `GetStats() (stats response.StatsResponse, err error)` - 今日统计
-- `Reparse(req request.ReparseRequest, operator string) error` - 单个重新解析
-- `BatchReparse(req request.BatchReparseRequest, operator string) error` - 批量重新解析
+- `Reparse(req request.ReparseRequest, operator string) error` - 单个重新解析，直接调 ERP 解析接口
+- `BatchReparse(req request.BatchReparseRequest, operator string) error` - 批量重新解析，逐个调 ERP
+- `callERPReparse(taskId string, parseType string, promptContent string) error` - 内部方法，封装 ERP HTTP 调用（参考 ForwardERPRequest 模式）
 - `GenerateTaskId() (string, error)` - 生成任务ID
 - `CreateTask(task taskmonitor.TaskMonitor) error` - 创建任务（由外部录入流程调用）
 - `UpdateTaskStatus(taskId string, field string, status int8, errorContent string, operator string) error` - 更新任务状态并记录日志
@@ -79,7 +81,8 @@ type ServiceGroup struct {
 - `articleTitle`: 模糊 `WHERE article_title LIKE ?`
 - `entryStatus/announcementParseStatus/positionParseStatus`: 精确匹配（-1 或空表示不限）
 - `operator`: 模糊 `WHERE operator LIKE ?`
-- `examType`: 精确匹配
+- `examType`: 精确匹配 `WHERE exam_type = ?`（int, 关联 type_job.id）
+- 列表响应中需附带考试类型名称：LEFT JOIN `type_job` ON `task_monitor.exam_type = type_job.id`，取 `type_job.name` 作为 `examTypeName` 返回给前端
 - 时间范围: `WHERE created_at BETWEEN ? AND ?`（Unix 时间戳比较）
 - 排序: `ORDER BY created_at DESC`
 

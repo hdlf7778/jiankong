@@ -14,9 +14,9 @@ Scenario: 单个重新解析弹窗 - 基本展示
   Given 点击「重解公告」或「重解职位」
   Then 弹出 680dp 宽的弹窗
   And 标题为「重新解析公告」或「重新解析职位」
-  And 显示基本信息：任务ID、文章ID、文章标题、考试类型
+  And 显示基本信息：任务ID、文章ID、文章标题、考试类型（显示名称）
   And 显示提示词执行ID
-  And textarea 默认填充上次使用的提示词内容
+  And textarea 默认填充上次使用的提示词内容（公告解析取 announcementPromptContent，职位解析取 positionPromptContent）
 
 Scenario: 提示词编辑与警告
   Given 重新解析弹窗已打开

@@ -3,6 +3,7 @@ package initialize
 import (
 	"os"
 	"www.offcn.com/caiji/model/articles"
+	taskmonitor "www.offcn.com/caiji/model/taskmonitor"
 
 	"www.offcn.com/caiji/global"
 	"www.offcn.com/caiji/model/example"
@@ -59,6 +60,9 @@ func RegisterTables() {
 
 		system.AdoptWord{},
 		system.AdoptRelate{},
+
+		taskmonitor.TaskMonitor{},
+		taskmonitor.TaskStatusLog{},
 	)
 	if err != nil {
 		global.GVA_LOG.Error("register table failed", zap.Error(err))

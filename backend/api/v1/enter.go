@@ -7,6 +7,7 @@ import (
 	"www.offcn.com/caiji/api/v1/example"
 	"www.offcn.com/caiji/api/v1/prompt"
 	"www.offcn.com/caiji/api/v1/system"
+	"www.offcn.com/caiji/api/v1/taskmonitor"
 )
 
 type ApiGroup struct {
@@ -16,6 +17,7 @@ type ApiGroup struct {
 	AttachmentApiGroup         attachment.ApiGroup
 	PromptApiGroup             prompt.ApiGroup
 	AnnouncementDetailApiGroup announcement_detail.ApiGroup
+	TaskMonitorApiGroup        taskmonitor.ApiGroup
 }
 
 var ApiGroupApp = new(ApiGroup)

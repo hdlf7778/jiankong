@@ -156,7 +156,7 @@
     <!-- 任务列表表格 -->
     <el-table
       :data="tableData"
-      style="width: 100%; min-width: 1600px"
+      style="width: 100%; min-width: 1800px"
       size="default"
       @selection-change="handleSelectionChange"
     >
@@ -199,7 +199,7 @@
               :key="idx"
               class="file-tag"
               :title="file.name || file"
-              @click="previewFile(file.url || file)"
+              @click="previewFile(file.ossPath || file)"
             >{{ file.name || file }}</span>
           </div>
         </template>
@@ -566,7 +566,7 @@ export default {
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getTaskMonitorList, getTaskMonitorStats, getTaskMonitorDetail, reparseTask, batchReparseTask } from '@/api/taskMonitor'
 import { ElMessage } from 'element-plus'
-import { postExamTypeList } from '@/api/prompt'
+import { getType } from '@/api/type'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -647,9 +647,9 @@ const onReset = () => {
 }
 
 const getExamTypeList = async () => {
-  const res = await postExamTypeList()
+  const res = await getType()
   if (res.code === 0) {
-    examTypeList.value = res.data.list === null ? [] : res.data.list
+    examTypeList.value = res.data || []
   }
 }
 
@@ -702,7 +702,8 @@ const showErrorDetail = (title, content) => {
 
 // Navigation
 const goToArticle = (articleId) => {
-  router.push({ path: '/article/articleList', query: { id: articleId } })
+  // 使用路由 name 跳转，更可靠（菜单路径由后端动态配置）
+  router.push({ name: 'list', query: { id: articleId } })
 }
 
 // File preview

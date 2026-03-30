@@ -1,6 +1,8 @@
 package taskmonitor
 
 import (
+	"fmt"
+
 	"github.com/gin-gonic/gin"
 	"www.offcn.com/caiji/model/common/response"
 	"www.offcn.com/caiji/model/taskmonitor/request"
@@ -8,6 +10,18 @@ import (
 )
 
 type TaskMonitorApi struct{}
+
+// getOperator 从 JWT claims 中提取操作人，格式: "姓名(mis号)"
+func getOperator(c *gin.Context) string {
+	userInfo := utils.GetUserInfo(c)
+	if userInfo == nil {
+		return ""
+	}
+	if userInfo.Username != "" {
+		return fmt.Sprintf("%s(%s)", userInfo.NickName, userInfo.Username)
+	}
+	return userInfo.NickName
+}
 
 // List 获取任务列表
 func (a *TaskMonitorApi) List(c *gin.Context) {
@@ -67,11 +81,7 @@ func (a *TaskMonitorApi) Reparse(c *gin.Context) {
 		return
 	}
 
-	userInfo := utils.GetUserInfo(c)
-	operator := ""
-	if userInfo != nil {
-		operator = userInfo.NickName
-	}
+	operator := getOperator(c)
 
 	if err := taskMonitorService.Reparse(req, operator); err != nil {
 		response.FailWithMessage(err.Error(), c)
@@ -89,11 +99,7 @@ func (a *TaskMonitorApi) BatchReparse(c *gin.Context) {
 		return
 	}
 
-	userInfo := utils.GetUserInfo(c)
-	operator := ""
-	if userInfo != nil {
-		operator = userInfo.NickName
-	}
+	operator := getOperator(c)
 
 	if err := taskMonitorService.BatchReparse(req, operator); err != nil {
 		response.FailWithMessage(err.Error(), c)

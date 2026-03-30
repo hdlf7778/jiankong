@@ -20,51 +20,95 @@ type TaskMonitorService struct{}
 func (s *TaskMonitorService) List(req request.ListRequest) (list []response.ListItem, total int64, err error) {
 	req.SetDefaults()
 	list = make([]response.ListItem, 0)
-	db := global.GVA_DB.Table("task_monitor").
-		Select("task_monitor.*, IFNULL(type_job.name, '') as exam_type_name").
-		Joins("LEFT JOIN type_job ON task_monitor.exam_type = type_job.id")
+
+	// 构建 WHERE 条件（Count 和 Find 共用）
+	countDb := global.GVA_DB.Model(&taskmonitor.TaskMonitor{})
 
 	if req.ArticleId > 0 {
-		db = db.Where("task_monitor.article_id = ?", req.ArticleId)
+		countDb = countDb.Where("article_id = ?", req.ArticleId)
 	}
 	if req.ArticleTitle != "" {
-		db = db.Where("task_monitor.article_title LIKE ?", "%"+req.ArticleTitle+"%")
+		countDb = countDb.Where("article_title LIKE ?", "%"+req.ArticleTitle+"%")
 	}
 	if req.EntryStatus != nil {
-		db = db.Where("task_monitor.entry_status = ?", *req.EntryStatus)
+		countDb = countDb.Where("entry_status = ?", *req.EntryStatus)
 	}
 	if req.AnnouncementParseStatus != nil {
-		db = db.Where("task_monitor.announcement_parse_status = ?", *req.AnnouncementParseStatus)
+		countDb = countDb.Where("announcement_parse_status = ?", *req.AnnouncementParseStatus)
 	}
 	if req.PositionParseStatus != nil {
-		db = db.Where("task_monitor.position_parse_status = ?", *req.PositionParseStatus)
+		countDb = countDb.Where("position_parse_status = ?", *req.PositionParseStatus)
 	}
 	if req.Operator != "" {
-		db = db.Where("task_monitor.operator LIKE ?", "%"+req.Operator+"%")
+		countDb = countDb.Where("operator LIKE ?", "%"+req.Operator+"%")
 	}
 	if req.ExamType > 0 {
-		db = db.Where("task_monitor.exam_type = ?", req.ExamType)
+		countDb = countDb.Where("exam_type = ?", req.ExamType)
 	}
 	if req.PublishStartTime > 0 {
-		db = db.Where("task_monitor.publish_time >= ?", req.PublishStartTime)
+		countDb = countDb.Where("publish_time >= ?", req.PublishStartTime)
 	}
 	if req.PublishEndTime > 0 {
-		db = db.Where("task_monitor.publish_time <= ?", req.PublishEndTime)
+		countDb = countDb.Where("publish_time <= ?", req.PublishEndTime)
 	}
 	if req.CreateStartTime > 0 {
-		db = db.Where("task_monitor.created_at >= ?", req.CreateStartTime)
+		countDb = countDb.Where("created_at >= ?", req.CreateStartTime)
 	}
 	if req.CreateEndTime > 0 {
-		db = db.Where("task_monitor.created_at <= ?", req.CreateEndTime)
+		countDb = countDb.Where("created_at <= ?", req.CreateEndTime)
 	}
 
-	err = db.Count(&total).Error
+	// Count 不带 JOIN，避免 GORM 嵌套子查询问题
+	err = countDb.Count(&total).Error
 	if err != nil {
 		return
 	}
+	if total == 0 {
+		return
+	}
 
+	// Find 带 JOIN 获取考试类型名称
 	offset := (req.Page - 1) * req.PageSize
-	err = db.Order("task_monitor.created_at DESC").Offset(offset).Limit(req.PageSize).Find(&list).Error
+	findDb := global.GVA_DB.Table("task_monitor").
+		Select("task_monitor.*, IFNULL(type_job.name, '') as exam_type_name").
+		Joins("LEFT JOIN type_job ON task_monitor.exam_type = type_job.id")
+
+	// 复制相同的 WHERE 条件
+	if req.ArticleId > 0 {
+		findDb = findDb.Where("task_monitor.article_id = ?", req.ArticleId)
+	}
+	if req.ArticleTitle != "" {
+		findDb = findDb.Where("task_monitor.article_title LIKE ?", "%"+req.ArticleTitle+"%")
+	}
+	if req.EntryStatus != nil {
+		findDb = findDb.Where("task_monitor.entry_status = ?", *req.EntryStatus)
+	}
+	if req.AnnouncementParseStatus != nil {
+		findDb = findDb.Where("task_monitor.announcement_parse_status = ?", *req.AnnouncementParseStatus)
+	}
+	if req.PositionParseStatus != nil {
+		findDb = findDb.Where("task_monitor.position_parse_status = ?", *req.PositionParseStatus)
+	}
+	if req.Operator != "" {
+		findDb = findDb.Where("task_monitor.operator LIKE ?", "%"+req.Operator+"%")
+	}
+	if req.ExamType > 0 {
+		findDb = findDb.Where("task_monitor.exam_type = ?", req.ExamType)
+	}
+	if req.PublishStartTime > 0 {
+		findDb = findDb.Where("task_monitor.publish_time >= ?", req.PublishStartTime)
+	}
+	if req.PublishEndTime > 0 {
+		findDb = findDb.Where("task_monitor.publish_time <= ?", req.PublishEndTime)
+	}
+	if req.CreateStartTime > 0 {
+		findDb = findDb.Where("task_monitor.created_at >= ?", req.CreateStartTime)
+	}
+	if req.CreateEndTime > 0 {
+		findDb = findDb.Where("task_monitor.created_at <= ?", req.CreateEndTime)
+	}
+
+	err = findDb.Order("task_monitor.created_at DESC").Offset(offset).Limit(req.PageSize).Find(&list).Error
 	return
 }
 

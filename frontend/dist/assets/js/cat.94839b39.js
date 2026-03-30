@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1766544383000 */
+import{s as e}from"./element-plus.314aa4b6.js";import{g as a}from"./cat.4698eae1.js";import{r as l,o as t,c as o,Z as s}from"./@vue.c5293186.js";const c=Object.assign({name:"Cat",methods:{}},{props:["multi","catValue","checkStrictly"],emits:["change"],setup(c,{emit:u}){const n=l({value:"id",label:"name"}),i=l(null),r=c;n.value.multiple=void 0!==r.multi&&r.multi,n.value.checkStrictly=void 0===r.checkStrictly,i.value=void 0!==r.catValue?r.catValue:i.value;const m=l([]);(async()=>{const e=await a();0===e.code&&(m.value=e.data)})();const p=u,v=e=>{p("change",e)};return(a,l)=>{const c=e;return t(),o("div",null,[s(c,{modelValue:i.value,"onUpdate:modelValue":l[0]||(l[0]=e=>i.value=e),clearable:"",props:n.value,options:m.value,placeholder:"请选择",onChange:v},null,8,["modelValue","props","options"])])}}});export{c as _};

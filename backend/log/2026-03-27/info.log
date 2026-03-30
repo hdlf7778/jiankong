@@ -1,0 +1,5 @@
+[www.offcn.com/caiji]2026/03/27 - 14:06:12.119	[34minfo[0m	/Users/lcg/go/goCode/workspace/backend/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/27 - 14:06:12.144	[34minfo[0m	/Users/lcg/go/goCode/workspace/backend/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/27 - 14:06:12.179	[34minfo[0m	/Users/lcg/go/goCode/workspace/backend/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/27 - 14:06:12.180	[34minfo[0m	/Users/lcg/go/goCode/workspace/backend/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/27 - 15:08:01.018	[34minfo[0m	/Users/lcg/go/goCode/workspace/backend/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}

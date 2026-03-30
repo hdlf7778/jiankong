@@ -1,0 +1,6 @@
+[www.offcn.com/caiji]2025/12/23 - 17:10:50.139	[31merror[0m	D:/GO_Project/caiji/server/utils/clamis.go:15	从Gin的Context中获取从jwt解析信息失败, 请检查请求头是否存在x-token且claims是否为规定结构
+[www.offcn.com/caiji]2025/12/23 - 17:14:32.507	[31merror[0m	D:/GO_Project/caiji/server/utils/clamis.go:15	从Gin的Context中获取从jwt解析信息失败, 请检查请求头是否存在x-token且claims是否为规定结构
+[www.offcn.com/caiji]2025/12/23 - 18:35:18.072	[31merror[0m	D:/GO_Project/caiji/server/utils/clamis.go:15	从Gin的Context中获取从jwt解析信息失败, 请检查请求头是否存在x-token且claims是否为规定结构
+[www.offcn.com/caiji]2025/12/23 - 18:36:18.178	[31merror[0m	D:/GO_Project/caiji/server/utils/clamis.go:15	从Gin的Context中获取从jwt解析信息失败, 请检查请求头是否存在x-token且claims是否为规定结构
+[www.offcn.com/caiji]2025/12/23 - 18:45:56.525	[31merror[0m	D:/GO_Project/caiji/server/utils/clamis.go:15	从Gin的Context中获取从jwt解析信息失败, 请检查请求头是否存在x-token且claims是否为规定结构
+[www.offcn.com/caiji]2025/12/23 - 18:51:20.179	[31merror[0m	D:/GO_Project/caiji/server/utils/clamis.go:15	从Gin的Context中获取从jwt解析信息失败, 请检查请求头是否存在x-token且claims是否为规定结构

@@ -1,0 +1,150 @@
+autocode:
+  transfer-restart: true
+  root: ''
+  server: /server
+  server-api: /api/v1/%s
+  server-plug: /plugin/%s
+  server-initialize: /initialize
+  server-model: /model/%s
+  server-request: /model/%s/request/
+  server-router: /router/%s
+  server-service: /service/%s
+  web: /web/src
+  web-api: /api
+  web-form: /view
+  web-table: /view
+captcha:
+  key-long: 6
+  img-width: 240
+  img-height: 80
+  open-captcha: 0
+  open-captcha-timeout: 3600
+cors:
+  mode: strict-whitelist
+  whitelist:
+  - allow-origin: example1.com
+    allow-methods: POST, GET
+    allow-headers: Content-Type,AccessToken,X-CSRF-Token, Authorization, Token,X-Token,X-User-Id
+    expose-headers: Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers,
+      Content-Type
+    allow-credentials: true
+  - allow-origin: example2.com
+    allow-methods: GET, POST
+    allow-headers: content-type
+    expose-headers: Content-Length, Access-Control-Allow-Origin, Access-Control-Allow-Headers,
+      Content-Type
+    allow-credentials: true
+db-list:
+- disable: true
+  type: ""
+  alias-name: ""
+  path: ""
+  port: ""
+  config: ""
+  db-name: ""
+  username: ""
+  password: ""
+  prefix: ""
+  singular: false
+  engine: ""
+  max-idle-conns: 10
+  max-open-conns: 100
+  log-mode: ""
+  log-zap: false
+email:
+  to: xxx@qq.com
+  port: 465
+  from: xxx@163.com
+  host: smtp.163.com
+  is-ssl: true
+  secret: xxx
+  nickname: test
+excel:
+  dir: ./resource/excel/
+jwt:
+  signing-key: ae2ac37b-328d-423b-96b3-19b3c9a5ebf3
+  expires-time: 1d
+  buffer-time: 1d
+  issuer: qmPlus
+local:
+  path: uploads/file
+  store-path: uploads/file
+mysql:
+  path: rm-2ze36382825kwlylp4o.mysql.rds.aliyuncs.com
+  port: "3306"
+  config: charset=utf8mb4&parseTime=True&loc=Local
+  db-name: offcn_caiji
+  username: 'caiji'
+  password: 'FpUykwbuU5'
+  prefix: ""
+  singular: false
+  engine: ""
+  max-idle-conns: 10
+  max-open-conns: 100
+  log-mode: error
+  log-zap: false
+mongo:
+  path: 127.0.0.1
+  port: 27017
+  db: caiji
+  username: caiji
+  password: 'caiji123'
+redis:
+  db: 0
+  addr: "r-2zefmx7n0ox9s9hb4ypd.redis.rds.aliyuncs.com:6379"
+  password: "Pl4NNH=3ksBnhduA"
+  username: "r-2zefmx7n0ox9s9hb4y"
+system:
+  env: public
+  addr: 8888
+  db-type: mysql
+  oss-type: local
+  use-multipoint: false
+  use-redis: true
+  iplimit-count: 15000
+  iplimit-time: 3600
+  router-prefix: ""
+  push-cms-api: "http://cms.offcn.com:88/api.php?op=caijiToPoolAsync"
+  login-salt: "/var/www/html/server/salt.txt"
+  push-caiji-api: "http://caiji01.offcn.com:88"
+  cms-host: "http://cms.offcn.com:88/"
+timer:
+  start: true
+  spec: '@daily'
+  with_seconds: false
+  detail:
+  - tableName: sys_operation_records
+    compareField: created_at
+    interval: 2160h
+  - tableName: jwt_blacklists
+    compareField: created_at
+    interval: 168h
+zap:
+  level: info
+  prefix: '[www.offcn.com/caiji]'
+  format: console
+  director: log
+  encode-level: LowercaseColorLevelEncoder
+  stacktrace-key: stacktrace
+  max-age: 0
+  show-line: true
+  log-in-console: true
+attachment:
+  allow-ext: 'jpg|jpeg|gif|bmp|png|doc|docx|xls|xlsx|ppt|pptx|pdf|txt|rar|zip|swf'
+  file-path: 'http://files.offcn.com'
+  file-store-path: '/home/save/caiji-files'
+  pic-path: 'http://pics.offcn.com'
+  ftp-host: '103.10.85.41'
+  ftp-port: 1021
+  ftp-username: 'dl.caiji'
+  ftp-password: 'QxD8c63c6nE'
+mall:
+  domain: "http://api.eoffcn.com/mall-admin"
+  ak: "a50c894bece2d418a7fbd3366c53df55"
+  sk: "cba54bfb068838cccf84440b0c731ed5"
+  openDomain: "http://api.eoffcn.com/mall-open"
+  pcDomain: "http://api.eoffcn.com/mall-pc"
+
+#erp配置
+erp:
+  domain: "http://erp.eoffcn.com"

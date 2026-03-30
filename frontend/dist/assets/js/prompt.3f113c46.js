@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1766544383000 */
+import{s as t}from"./index.2b6b78ae.js";const a=a=>t({url:"/prompt/list",method:"post",data:a}),o=()=>t({url:"/cat/getCatTreeLevel",method:"post"}),p=a=>t({url:"/prompt/add",method:"post",data:a}),e=a=>t({url:"/prompt/toGraph",method:"post",data:a}),s=a=>t({url:"/prompt/delete",method:"post",data:a}),r=a=>t({url:"/prompt/listDetail",method:"post",data:a}),d=a=>t({url:"/prompt/getMajorList",method:"post",data:a}),m=()=>t({url:"/prompt/getCommonConfig",method:"post",data:{}}),l=a=>t({url:"/prompt/getDistrictTreeList",method:"post",data:a}),i=a=>t({url:"/prompt/updateAIGC",method:"post",data:a}),u=a=>t({url:"/prompt/getAllQualificationCertificate",method:"post",data:a});export{d as a,m as b,u as c,a as d,e,r as f,l as g,s as h,p as i,o as p,i as u};

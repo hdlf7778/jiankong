@@ -1,0 +1,32 @@
+[www.offcn.com/caiji]2026/03/19 - 15:01:36.795	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 15:01:36.858	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 15:01:36.871	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 15:01:36.872	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 15:11:53.565	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 15:11:53.604	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 15:11:53.619	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 15:11:53.619	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 17:01:26.069	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 17:01:26.095	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 17:01:26.109	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 17:01:26.109	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 17:07:58.084	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 17:07:58.108	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 17:07:58.121	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 17:07:58.121	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 17:17:14.536	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 17:17:14.561	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 17:17:14.573	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 17:17:14.574	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 17:19:12.705	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 17:19:12.729	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 17:19:12.743	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 17:19:12.743	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 17:25:48.340	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 17:25:48.364	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 17:25:48.376	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 17:25:48.377	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}
+[www.offcn.com/caiji]2026/03/19 - 17:34:43.443	[34minfo[0m	D:/GO_Project/caiji/server/initialize/redis.go:24	redis connect ping response:	{"pong": "PONG"}
+[www.offcn.com/caiji]2026/03/19 - 17:34:43.483	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:41	register swagger handler
+[www.offcn.com/caiji]2026/03/19 - 17:34:43.496	[34minfo[0m	D:/GO_Project/caiji/server/initialize/router.go:85	router register success
+[www.offcn.com/caiji]2026/03/19 - 17:34:43.497	[34minfo[0m	D:/GO_Project/caiji/server/core/server.go:36	server run success on 	{"address": ":8888"}

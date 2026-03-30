@@ -1,0 +1,4 @@
+/*! 
+ Build based on gin-vue-admin 
+ Time : 1766544383000 */
+import{s as e}from"./element-plus.314aa4b6.js";import{g as a}from"./area.c8d7503e.js";import{a2 as s,r as t,o as l,c as o,Z as n}from"./@vue.c5293186.js";const i=Object.assign({name:"Area",methods:{}},{props:["settings"],emits:["change"],setup(i,{emit:r}){const c=s({checkStrictly:!0,value:"areaid",label:"name",multiple:!1}),p=i;void 0!==p.settings&&"multiple"in p.settings&&(c.multiple=p.settings.multiple);const u=t(0),m=t([]);(async()=>{const e=await a();0===e.code&&(m.value=e.data,void 0!==p.settings&&2===p.settings.level&&m.value.forEach((e=>{e.children.forEach((e=>{e.children=[]}))})))})();const d=r,g=e=>{d("change",e)};return(a,s)=>{const t=e;return l(),o("div",null,[n(t,{modelValue:u.value,"onUpdate:modelValue":s[0]||(s[0]=e=>u.value=e),clearable:"",props:c,options:m.value,placeholder:"请选择",onChange:g},null,8,["modelValue","props","options"])])}}});export{i as _};
